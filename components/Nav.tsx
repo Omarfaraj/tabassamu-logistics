@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import NavLink from "@/components/NavLink";
+import MobileMenu from "@/components/MobileMenu";
 
 const LINKS = [
   { href: "/", label: "Home" },
@@ -9,7 +10,7 @@ const LINKS = [
   { href: "/services#coverage", label: "Coverage" },
   { href: "/#track", label: "Track Shipment" },
   { href: "/contact", label: "Contact" },
-];
+] as const;
 
 export default function Nav() {
   return (
@@ -38,6 +39,7 @@ export default function Nav() {
             Get a Quote
           </Link>
         </div>
+        <MobileMenu links={LINKS} />
       </nav>
     </>
   );

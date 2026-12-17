@@ -46,18 +46,18 @@ export default function AboutPage() {
 
       <section className="wrap grid-2-7-5" style={{ paddingTop: 8, paddingBottom: 64, alignItems: "start" }}>
         <div>
-          <p style={{ fontSize: 16, lineHeight: 1.8, textAlign: "justify", hyphens: "auto", color: bodyText }}>
+          <p className="prose-justify" style={{ fontSize: 16, lineHeight: 1.8, color: bodyText }}>
             Tabassamu Logistics Ltd is a Kenya-based freight and cargo transport company connecting Nairobi to
             Tanzania at large — across multiple border crossings including Taveta–Holili, Namanga,
             Horohoro/Lunga Lunga, and Isebania/Sirari, chosen based on what best serves each shipment — plus
             additional support from our Mombasa office.
           </p>
-          <p style={{ fontSize: 16, lineHeight: 1.8, textAlign: "justify", hyphens: "auto", color: bodyText }}>
+          <p className="prose-justify" style={{ fontSize: 16, lineHeight: 1.8, color: bodyText }}>
             We know every shipment carries more than boxes — it carries someone&apos;s business, income, and
             promise to a customer. That&apos;s why we treat every load, big or small, with the same care and
             urgency as if it were our own.
           </p>
-          <p style={{ fontSize: 16, lineHeight: 1.8, textAlign: "justify", hyphens: "auto", color: bodyText }}>
+          <p className="prose-justify" style={{ fontSize: 16, lineHeight: 1.8, color: bodyText }}>
             From single-business consignments to full truckloads, our team handles the road, the paperwork, and
             the border crossing — so your goods arrive safely and on schedule, every time.
           </p>
@@ -95,9 +95,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <hr className="hr" />
-
-      <section className="wrap" style={{ paddingTop: 64, paddingBottom: 64, textAlign: "center" }}>
+      <div className="band-surface">
+      <section className="wrap" style={{ paddingTop: 60, paddingBottom: 60, textAlign: "center" }}>
         <h2 style={{ fontSize: 30, margin: "0 0 12px" }}>Want to see what we move, and where?</h2>
         <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", marginTop: 20 }}>
           <Link href="/services" className="btn btn-secondary">
@@ -108,6 +107,7 @@ export default function AboutPage() {
           </Link>
         </div>
       </section>
+      </div>
       </main>
 
       <Footer />

@@ -16,6 +16,7 @@ export default function PhotoSlider({ photos, aspect = "4 / 5", intervalMs = 500
 
   useEffect(() => {
     if (photos.length <= 1) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => setIndex((i) => (i + 1) % photos.length), intervalMs);
     return () => clearInterval(id);
   }, [photos.length, intervalMs]);
@@ -32,7 +33,7 @@ export default function PhotoSlider({ photos, aspect = "4 / 5", intervalMs = 500
           alt={photo.alt}
           fill
           sizes="(max-width: 860px) 100vw, 480px"
-          priority={i === 0}
+          preload={i === 0}
           style={{ objectFit: "cover", opacity: i === index ? 1 : 0, transition: "opacity 1.2s ease" }}
         />
       ))}
@@ -40,12 +41,12 @@ export default function PhotoSlider({ photos, aspect = "4 / 5", intervalMs = 500
         <div
           style={{
             position: "absolute",
-            bottom: 14,
+            bottom: 8,
             left: 0,
             right: 0,
             display: "flex",
             justifyContent: "center",
-            gap: 7,
+            gap: 2,
           }}
         >
           {photos.map((photo, i) => (
@@ -56,16 +57,27 @@ export default function PhotoSlider({ photos, aspect = "4 / 5", intervalMs = 500
               aria-current={i === index}
               onClick={() => setIndex(i)}
               style={{
-                width: 7,
-                height: 7,
-                borderRadius: "50%",
+                width: 28,
+                height: 28,
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
                 border: "none",
                 padding: 0,
+                background: "transparent",
                 cursor: "pointer",
-                background: i === index ? "#fff" : "rgba(255,255,255,0.5)",
-                boxShadow: "0 0 0 1px rgba(0,0,0,0.25)",
               }}
-            />
+            >
+              <span
+                style={{
+                  width: 7,
+                  height: 7,
+                  borderRadius: "50%",
+                  background: i === index ? "#fff" : "rgba(255,255,255,0.55)",
+                  boxShadow: "0 0 0 1px rgba(0,0,0,0.3)",
+                }}
+              />
+            </button>
           ))}
         </div>
       )}

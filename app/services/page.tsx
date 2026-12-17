@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import CorridorMap from "@/components/CorridorMap";
 
 export const metadata: Metadata = {
   title: "Services & Coverage",
@@ -67,6 +68,7 @@ export default function ServicesPage() {
         <div>
           <span className="kicker">Our coverage</span>
           <h2 style={{ fontSize: 30, margin: 0 }}>Nairobi to Tanzania, across multiple crossings</h2>
+          <CorridorMap />
         </div>
         <div>
           {ROUTE.map((stop) => (
@@ -81,9 +83,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <hr className="hr" />
-
-      <section className="wrap" style={{ paddingTop: 64, paddingBottom: 64, textAlign: "center" }}>
+      <div className="band-surface">
+      <section className="wrap" style={{ paddingTop: 60, paddingBottom: 60, textAlign: "center" }}>
         <h2 style={{ fontSize: 30, margin: "0 0 12px" }}>Ready to Move Your Cargo?</h2>
         <p style={{ fontSize: 16, opacity: 0.82, margin: "0 auto 24px", maxWidth: "48ch" }}>
           Get in touch for a quote, or reach us directly on WhatsApp.
@@ -92,6 +93,7 @@ export default function ServicesPage() {
           Get a Quote
         </Link>
       </section>
+      </div>
       </main>
 
       <Footer />

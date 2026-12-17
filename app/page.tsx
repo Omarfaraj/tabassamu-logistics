@@ -120,9 +120,8 @@ export default function HomePage() {
         <PhotoSlider photos={HERO_PHOTOS} />
       </section>
 
-      <hr className="hr" />
-
-      <section className="wrap" style={{ paddingTop: 56, paddingBottom: 56 }}>
+      <div className="band-surface">
+      <section className="wrap" style={{ paddingTop: 52, paddingBottom: 52 }}>
         <div className="grid-4">
           {STATS.map((stat) => (
             <div key={stat.label}>
@@ -146,8 +145,7 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-
-      <hr className="hr" />
+      </div>
 
       <section className="wrap grid-2-5-7" style={{ paddingTop: 64, paddingBottom: 64, alignItems: "start" }}>
         <div>
@@ -155,12 +153,12 @@ export default function HomePage() {
           <h2 style={{ fontSize: 30, margin: 0 }}>Every shipment carries more than boxes</h2>
         </div>
         <div>
-          <p style={{ fontSize: "15.5px", lineHeight: 1.8, textAlign: "justify", hyphens: "auto", color: "color-mix(in srgb, var(--color-text) 82%, transparent)" }}>
+          <p className="prose-justify" style={{ fontSize: "15.5px", lineHeight: 1.8, color: "color-mix(in srgb, var(--color-text) 82%, transparent)" }}>
             Tabassamu Logistics Ltd is a Kenya-based freight and cargo transport company connecting Nairobi to
             Tanzania across multiple border crossings — including Taveta–Holili, Namanga, Horohoro/Lunga Lunga,
             and Isebania/Sirari — plus additional support from our Mombasa office.
           </p>
-          <p style={{ fontSize: "15.5px", lineHeight: 1.8, textAlign: "justify", hyphens: "auto", color: "color-mix(in srgb, var(--color-text) 82%, transparent)" }}>
+          <p className="prose-justify" style={{ fontSize: "15.5px", lineHeight: 1.8, color: "color-mix(in srgb, var(--color-text) 82%, transparent)" }}>
             It carries someone&apos;s business, income, and promise to a customer — that&apos;s why we treat every
             load, big or small, with the same care and urgency as if it were our own.
           </p>
@@ -207,7 +205,7 @@ export default function HomePage() {
 
       <section className="wrap" style={{ paddingTop: 64, paddingBottom: 64 }}>
         <span className="kicker" style={{ marginBottom: 24 }}>What clients say</span>
-        <div className="grid-3">
+        <div className="testimonials-grid">
           {TESTIMONIALS.map((t) => (
             <figure key={t.name}>
               <blockquote
@@ -227,9 +225,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <hr className="hr" />
-
-      <section id="track" className="wrap" style={{ paddingTop: 64, paddingBottom: 64, display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: 32, alignItems: "center" }}>
+      <div className="band-surface">
+      <section id="track" className="wrap track-banner" style={{ paddingTop: 56, paddingBottom: 56 }}>
         <div>
           <h2 style={{ fontSize: 28, margin: "0 0 8px" }}>Already Shipping With Us?</h2>
           <p style={{ fontSize: "15.5px", opacity: 0.82, margin: 0, maxWidth: "52ch" }}>
@@ -249,8 +246,7 @@ export default function HomePage() {
           {process.env.NEXT_PUBLIC_TRACKING_URL ? "Track Now →" : "Track via WhatsApp →"}
         </a>
       </section>
-
-      <hr className="hr" />
+      </div>
 
       <section className="wrap" style={{ paddingTop: 64, paddingBottom: 64, textAlign: "center" }}>
         <h2 style={{ fontSize: 32, margin: "0 0 12px" }}>Ready to Move Your Cargo?</h2>
