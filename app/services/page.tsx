@@ -43,6 +43,7 @@ export default function ServicesPage() {
     <>
       <Nav />
 
+      <main id="main-content">
       <section className="wrap" style={{ paddingTop: 76, paddingBottom: 48 }}>
         <span className="kicker">What we do</span>
         <h1 style={{ fontWeight: 400, fontSize: "clamp(36px, 4.6vw, 52px)", lineHeight: 1.1, maxWidth: "24ch", margin: 0 }}>
@@ -54,7 +55,7 @@ export default function ServicesPage() {
         {SERVICES.map((service) => (
           <div className="card" key={service.title} style={{ padding: 26 }}>
             <span className="card-kicker">{service.kicker}</span>
-            <h3 className="card-title" style={{ fontSize: 20 }}>{service.title}</h3>
+            <h2 className="card-title" style={{ fontSize: 20 }}>{service.title}</h2>
             <p className="card-body">{service.body}</p>
           </div>
         ))}
@@ -91,6 +92,7 @@ export default function ServicesPage() {
           Get a Quote
         </Link>
       </section>
+      </main>
 
       <Footer />
     </>

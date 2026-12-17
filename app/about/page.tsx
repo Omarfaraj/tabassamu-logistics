@@ -36,6 +36,7 @@ export default function AboutPage() {
     <>
       <Nav />
 
+      <main id="main-content">
       <section className="wrap" style={{ paddingTop: 76, paddingBottom: 48 }}>
         <span className="kicker">About us</span>
         <h1 style={{ fontWeight: 400, fontSize: "clamp(36px, 4.6vw, 52px)", lineHeight: 1.1, maxWidth: "22ch", margin: 0 }}>
@@ -87,7 +88,7 @@ export default function AboutPage() {
         <div className="grid-2">
           {WHY_US.map((item) => (
             <div key={item.title}>
-              <h4 style={{ fontSize: 18, margin: "0 0 6px" }}>{item.title}</h4>
+              <h3 style={{ fontSize: 18, margin: "0 0 6px" }}>{item.title}</h3>
               <p style={{ fontSize: "14.5px", lineHeight: 1.65, opacity: 0.82, margin: 0 }}>{item.body}</p>
             </div>
           ))}
@@ -107,6 +108,7 @@ export default function AboutPage() {
           </Link>
         </div>
       </section>
+      </main>
 
       <Footer />
     </>

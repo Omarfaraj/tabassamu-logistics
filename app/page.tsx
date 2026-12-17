@@ -86,6 +86,7 @@ export default function HomePage() {
     <>
       <Nav />
 
+      <main id="main-content">
       <section className="wrap grid-2-7-5" style={{ paddingTop: 76, paddingBottom: 64, alignItems: "center" }}>
         <div>
           <span className="kicker" style={{ fontFeatureSettings: "'tnum' 1" }}>
@@ -195,7 +196,7 @@ export default function HomePage() {
         <div className="grid-2" style={{ marginTop: 20 }}>
           {WHY_US.map((item) => (
             <div key={item.title}>
-              <h4 style={{ fontSize: 18, margin: "0 0 6px" }}>{item.title}</h4>
+              <h3 style={{ fontSize: 18, margin: "0 0 6px" }}>{item.title}</h3>
               <p style={{ fontSize: "14.5px", lineHeight: 1.65, opacity: 0.82, margin: 0 }}>{item.body}</p>
             </div>
           ))}
@@ -236,12 +237,16 @@ export default function HomePage() {
           </p>
         </div>
         <a
-          href="#"
+          href={
+            process.env.NEXT_PUBLIC_TRACKING_URL ||
+            "https://wa.me/254713916340?text=Hello%20Tabassamu%20Logistics%2C%20I%27d%20like%20to%20track%20my%20shipment."
+          }
+          target="_blank"
+          rel="noopener noreferrer"
           className="btn btn-primary"
           style={{ whiteSpace: "nowrap" }}
-          title="Links out to TransportBook's public tracking page"
         >
-          Track Now →
+          {process.env.NEXT_PUBLIC_TRACKING_URL ? "Track Now →" : "Track via WhatsApp →"}
         </a>
       </section>
 
@@ -256,6 +261,7 @@ export default function HomePage() {
           Get a Quote
         </Link>
       </section>
+      </main>
 
       <Footer />
     </>

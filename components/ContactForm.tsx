@@ -40,6 +40,7 @@ export default function ContactForm() {
     return (
       <div
         className="card"
+        role="status"
         style={{ padding: 32, textAlign: "center", alignItems: "center" }}
       >
         <h3 className="card-title" style={{ fontSize: 20 }}>
@@ -67,34 +68,94 @@ export default function ContactForm() {
 
       <div className="field span-2">
         <label htmlFor="name">Name</label>
-        <input className="input" id="name" name="name" type="text" placeholder="Your name" required />
+        <input
+          className="input"
+          id="name"
+          name="name"
+          type="text"
+          autoComplete="name"
+          maxLength={120}
+          placeholder="Your name"
+          required
+        />
       </div>
       <div className="field">
         <label htmlFor="phone">Phone / WhatsApp</label>
-        <input className="input" id="phone" name="phone" type="text" placeholder="+254 7XX XXX XXX" required />
+        <input
+          className="input"
+          id="phone"
+          name="phone"
+          type="tel"
+          autoComplete="tel"
+          maxLength={40}
+          placeholder="+254 7XX XXX XXX"
+          required
+        />
       </div>
       <div className="field">
         <label htmlFor="email">Email (optional)</label>
-        <input className="input" id="email" name="email" type="email" placeholder="you@example.com" />
+        <input
+          className="input"
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          maxLength={254}
+          placeholder="you@example.com"
+        />
       </div>
       <div className="field">
         <label htmlFor="origin">Origin</label>
-        <input className="input" id="origin" name="origin" type="text" placeholder="e.g. Nairobi" />
+        <input
+          className="input"
+          id="origin"
+          name="origin"
+          type="text"
+          maxLength={120}
+          placeholder="e.g. Nairobi"
+        />
       </div>
       <div className="field">
         <label htmlFor="destination">Destination</label>
-        <input className="input" id="destination" name="destination" type="text" placeholder="e.g. Dar es Salaam" />
+        <input
+          className="input"
+          id="destination"
+          name="destination"
+          type="text"
+          maxLength={120}
+          placeholder="e.g. Dar es Salaam"
+        />
       </div>
       <div className="field span-2">
         <label htmlFor="cargo">Cargo Details</label>
-        <input className="input" id="cargo" name="cargo" type="text" placeholder="What are you shipping?" />
+        <input
+          className="input"
+          id="cargo"
+          name="cargo"
+          type="text"
+          maxLength={300}
+          placeholder="What are you shipping?"
+        />
       </div>
       <div className="field span-2">
         <label htmlFor="message">Message</label>
-        <textarea className="input" id="message" name="message" rows={4} placeholder="Tell us about your shipment" required />
+        <textarea
+          className="input"
+          id="message"
+          name="message"
+          rows={4}
+          maxLength={4000}
+          placeholder="Tell us about your shipment"
+          required
+        />
       </div>
       <div className="span-2">
-        <button type="submit" className="btn btn-primary btn-block" style={{ fontSize: 15, padding: 12 }} disabled={status === "sending"}>
+        <button
+          type="submit"
+          className="btn btn-primary btn-block"
+          style={{ fontSize: 15, padding: 12 }}
+          disabled={status === "sending"}
+        >
           {status === "sending" ? "Sending…" : "Send Request"}
         </button>
         {status === "error" && (
