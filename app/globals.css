@@ -334,3 +334,37 @@ textarea.input { min-height: 100px; resize: vertical; }
   border: 1px solid var(--color-divider);
   border-radius: var(--radius-md);
 }
+
+/* — language toggle — */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+}
+.lang-toggle button {
+  border: none;
+  background: transparent;
+  padding: 2px 4px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+.lang-toggle button:hover {
+  color: var(--color-text);
+}
+.lang-toggle button.is-active {
+  color: var(--color-accent-700);
+  font-weight: 600;
+}
+.nav-mobile-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}

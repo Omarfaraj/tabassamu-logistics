@@ -1,12 +1,14 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 type Status = "idle" | "sending" | "success" | "error";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const { t } = useLanguage();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -25,14 +27,14 @@ export default function ContactForm() {
       const json = await res.json();
 
       if (!res.ok || !json.ok) {
-        throw new Error(json.error || "Failed to send message.");
+        throw new Error(json.error || t.form.fallbackError);
       }
 
       setStatus("success");
       form.reset();
     } catch (err) {
       setStatus("error");
-      setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
+      setErrorMsg(err instanceof Error ? err.message : t.form.fallbackError);
     }
   }
 
@@ -44,11 +46,10 @@ export default function ContactForm() {
         style={{ padding: 32, textAlign: "center", alignItems: "center" }}
       >
         <h3 className="card-title" style={{ fontSize: 20 }}>
-          Thanks — we&apos;ve got your request.
+          {t.form.successTitle}
         </h3>
         <p className="card-body" style={{ maxWidth: "40ch" }}>
-          Our team will get back to you shortly. For anything urgent, reach
-          us directly on WhatsApp.
+          {t.form.successBody}
         </p>
       </div>
     );
@@ -56,7 +57,6 @@ export default function ContactForm() {
 
   return (
     <form className="grid-form" onSubmit={handleSubmit}>
-      {/* Honeypot — hidden from real visitors via CSS, bots fill it in automatically */}
       <input
         type="text"
         name="website"
@@ -67,7 +67,7 @@ export default function ContactForm() {
       />
 
       <div className="field span-2">
-        <label htmlFor="name">Name</label>
+        <label htmlFor="name">{t.form.name}</label>
         <input
           className="input"
           id="name"
@@ -75,12 +75,12 @@ export default function ContactForm() {
           type="text"
           autoComplete="name"
           maxLength={120}
-          placeholder="Your name"
+          placeholder={t.form.namePlaceholder}
           required
         />
       </div>
       <div className="field">
-        <label htmlFor="phone">Phone / WhatsApp</label>
+        <label htmlFor="phone">{t.form.phone}</label>
         <input
           className="input"
           id="phone"
@@ -88,12 +88,12 @@ export default function ContactForm() {
           type="tel"
           autoComplete="tel"
           maxLength={40}
-          placeholder="+254 7XX XXX XXX"
+          placeholder={t.form.phonePlaceholder}
           required
         />
       </div>
       <div className="field">
-        <label htmlFor="email">Email (optional)</label>
+        <label htmlFor="email">{t.form.email}</label>
         <input
           className="input"
           id="email"
@@ -101,51 +101,51 @@ export default function ContactForm() {
           type="email"
           autoComplete="email"
           maxLength={254}
-          placeholder="you@example.com"
+          placeholder={t.form.emailPlaceholder}
         />
       </div>
       <div className="field">
-        <label htmlFor="origin">Origin</label>
+        <label htmlFor="origin">{t.form.origin}</label>
         <input
           className="input"
           id="origin"
           name="origin"
           type="text"
           maxLength={120}
-          placeholder="e.g. Nairobi"
+          placeholder={t.form.originPlaceholder}
         />
       </div>
       <div className="field">
-        <label htmlFor="destination">Destination</label>
+        <label htmlFor="destination">{t.form.destination}</label>
         <input
           className="input"
           id="destination"
           name="destination"
           type="text"
           maxLength={120}
-          placeholder="e.g. Dar es Salaam"
+          placeholder={t.form.destinationPlaceholder}
         />
       </div>
       <div className="field span-2">
-        <label htmlFor="cargo">Cargo Details</label>
+        <label htmlFor="cargo">{t.form.cargo}</label>
         <input
           className="input"
           id="cargo"
           name="cargo"
           type="text"
           maxLength={300}
-          placeholder="What are you shipping?"
+          placeholder={t.form.cargoPlaceholder}
         />
       </div>
       <div className="field span-2">
-        <label htmlFor="message">Message</label>
+        <label htmlFor="message">{t.form.message}</label>
         <textarea
           className="input"
           id="message"
           name="message"
           rows={4}
           maxLength={4000}
-          placeholder="Tell us about your shipment"
+          placeholder={t.form.messagePlaceholder}
           required
         />
       </div>
@@ -156,7 +156,7 @@ export default function ContactForm() {
           style={{ fontSize: 15, padding: 12 }}
           disabled={status === "sending"}
         >
-          {status === "sending" ? "Sending…" : "Send Request"}
+          {status === "sending" ? t.form.sending : t.form.submit}
         </button>
         {status === "error" && (
           <p role="alert" style={{ color: "#a83232", fontSize: 13, marginTop: 10, marginBottom: 0 }}>
